@@ -1,16 +1,14 @@
-# This is a sample Python script.
+def task():
+    print("Лабораторная работа №5")
+    print("Вариант №4. Выполнил студент группы 6102-020302D Бужлаков А.С.")
+    print("Задание:")
+    print("В исходном текстовом файле хранится информация о пассажирах: ")
+    print("Фамилия пассажира, багаж пассажира: список из 3 вещей и вес каждой вещи.")
+    print("В результирующий файл 1 переписать информацию о пассажирах, ")
+    print("багаж которых по весу превышает заданный вес.")
+    print("Вывести в результирующий файл 2:")
+    print("Фамилию пассажира, имеющего багаж максимального веса, и общий вес его багажа,")
+    print("а также фамилию пассажира, имеющего багаж минимального веса, и общий вес его багажа")
+    print("")
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+task()
