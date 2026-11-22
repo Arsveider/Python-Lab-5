@@ -12,55 +12,106 @@ def task():
     print("")
 
 import os.path
+def inputFile (fname):
+    f = open(fname, "w")
+    print("Введите фамилию пассажира и его багаж (3 вещи и их вес) через пробел")
+    print("Пример:")
+    print("Иванов чемодан 15.5 сумка 5.2 рюкзак 3.8")
+    lines = []
+    finished = False
+    while not finished:
+        s = input("> ").strip()
+        if s:
+            lines.append(s)
+        else:
+            finished = True
+    with open(fname, "w") as f:
+        for line in lines:
+            f.write(line + "\n")
+    f.close()
+    return lines
+
+def file(fname):
+    if os.path.exists(fname):
+        print("Файл с таким именем уже существует, перезаписать?")
+        toggle = True
+        while toggle:
+            c = input("Напишите 1 если да, 0 если нет.")
+            if c == "1":
+                inputFile(fname)
+                toggle = False
+            elif c == "0":
+                toggle = False
+            else:
+                print("Некорректный ввод")
+    else:
+        inputFile(fname)
 
 
-def fileToFile(fname1,fname2): #Создание файла и внесение нужной информации в файл 2
-    f1 = open(fname1,"r")
+
+def fileToFile1(fname,fname1): #Создание файла и внесение нужной информации в файл 2
+    f = open(fname,"r")
+    if os.path.exists(fname1):
+        print("Файл с таким именем уже существует, перезаписать?")
+        c = input("Напишите 1 если да, 0 если нет.")
+        toggle = True
+        while toggle:
+            if c == "1":
+                f1 = open(fname1,"w")
+                f.close()
+                f1.close()
+                toggle = False
+            elif c == "0":
+                toggle = False
+            else:
+                print("Некорректный ввод")
+    else:
+        f.close()
+        f1.close()
+
+def fileToFile2(fname,fname2): #Создание файла и внесение нужной информации в файл 3
+    f = open(fname,"r")
     if os.path.exists(fname2):
         print("Файл с таким именем уже существует, перезаписать?")
         c = input("Напишите 1 если да, 0 если нет.")
-        toggle = 0
+        toggle = True
         while toggle:
-            if с == "1":
+            if c == "1":
                 f2 = open(fname2,"w")
+                f.close()
                 f2.close()
-                toggle = 0
+                toggle = False
             elif c == "0":
-                f2 = open(fname2,"w")
-                f2.close()
-                toggle = 0
+                toggle = False
             else:
                 print("Некорректный ввод")
-    f1.close()
-
-def fileToFile2(fname1,fname3): #Создание файла и внесение нужной информации в файл 3
-    f1 = open(fname1,"r")
-    if os.path.exists(fname3):
-        print("Файл с таким именем уже существует, перезаписать?")
-        c = input("Напишите 1 если да, 0 если нет.")
-        toggle = 0
-        while toggle:
-            if с == "1":
-                f3 = open(fname3,"w")
-                f3.close()
-                toggle = 0
-            elif c == "0":
-                f3 = open(fname3,"w")
-                f3.close()
-                toggle = 0
-            else:
-                print("Некорректный ввод")
-    f1.close()
-
+    else:
+        f.close()
+        f2.close()
 
 task()
-weight = input("Введите границу веса багажа:")
-fname1 = input("Введите имя исходного файла: ")
-if os.path.exists(fname1):
-    fname2 = input("Введите имя результирующего файла 2: ")
-    fileToFile(fname1,fname2)
-    fname3 = input("Введите имя результирующего файла 3: ")
-    fileToFile2(fname1,fname3)
-    print("Задание выполнено")
-else:
-    print("Такого файла не существует")
+fname = input("Введите имя исходного файла: ")
+file(fname)
+toggle = False
+while (toggle == False):
+    print("Выберите нужное деййствие:")
+    print("1. Перезаполнить исзодный файл")
+    print("2. Работа с 1 файлом")
+    print("3. Работа со 2 файлом")
+    print("4. Завершение работы")
+    q = input("Введите число (1, 2, 3, 4): ")
+    if q == "1":
+        fname = input("Введите имя исходного файла: ")
+        file(fname)
+    elif q == "2":
+        weight = input("Введите максимально допустимый вес багажа: ")
+        fname1 = input("Введите имя результирующего файла 2: ")
+        fileToFile1(fname, fname1)
+    elif q == "3":
+        fname2 = input("Введите имя результирующего файла 3: ")
+        fileToFile2(fname, fname2)
+    elif q == "4":
+        print("Завершение работы...")
+        toggle = True
+    else:
+        print("Неккоректный ввод")
