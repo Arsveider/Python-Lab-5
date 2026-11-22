@@ -11,4 +11,29 @@ def task():
     print("а также фамилию пассажира, имеющего багаж минимального веса, и общий вес его багажа")
     print("")
 
+import os.path
+
+
+def fileToFile(fname1,fname2): #Создание файла и внесение нужной информации в файл 2
+    f1 = open(fname1,"r")
+    f2 = open(fname2,"w")
+    f1.close()
+    f2.close()
+
+def fileToFile2(fname1,fname3): #Создание файла и внесение нужной информации в файл 3
+    f1 = open(fname1,"r")
+    f2 = open(fname3,"w")
+    f1.close()
+    f2.close()
+
+
 task()
+fname1 = input("Введите имя исходного файла: ")
+if os.path.exists(fname1):
+    fname2 = input("Введите имя результирующего файла 2: ")
+    fileToFile(fname1,fname2)
+    fname3 = input("Введите имя результирующего файла 3: ")
+    fileToFile2(fname1,fname3)
+    print("Задание выполнено")
+else:
+    print("Такого файла не существует")
