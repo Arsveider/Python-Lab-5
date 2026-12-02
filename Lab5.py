@@ -101,17 +101,14 @@ def fileToFile1(fname,fname1, weight): #Создание файла и внес�
                 for s in data:
                     parts = s.split()
                     surname = parts[0]
-                    items = []
                     total = 0
-                    for i in range(1, 7, 2):
-                        item = parts[i]
-                        iweight = int(parts[i+1])
-                        items.append((item,iweight))
+                    for i in range(2, 7, 2):
+                        iweight = int(parts[i])
                         total += iweight
-                    info[surname] = total
-                for surname in info:
-                    if info[surname] <= weight:
-                        f1.write(surname + "\n")
+                    info[surname] = {"info": s.rstrip("\n"), "total": total}
+                for surname, d in info.items():
+                    if d["total"] <= weight:
+                        f1.write(d["info"]+ "\n")
                 f.close()
                 f1.close()
                 toggle = False
@@ -172,9 +169,19 @@ while (toggle == False):
     choice = input("Введите число (1, 2, 3, 4): ")
     if choice == "1":
         if os.path.exists(fname):
-            weight = int(input("Введите максимально допустимый вес багажа (целое число): "))
-            fname1 = input("Введите имя результирующего файла 1: ")
-            fileToFile1(fname, fname1, weight)
+            toggle = True
+            while toggle:
+                weight = int(input("Введите максимально допустимый вес багажа (целое число): "))
+                try:
+                    int(weight)
+                    if int(weight) < 0:
+                        print("Заданный вес не может быть меньше 0")
+                    else:
+                        fname1 = input("Введите имя результирующего файла 1: ")
+                        fileToFile1(fname, fname1, weight)
+                        toggle = False
+                except ValueError:
+                    print("Ошибка: вес должен быть целыми числами")
         else:
             print("Исходного файла не существует")
             print("Для выаолнения действия сначала создайте исходный файл")
