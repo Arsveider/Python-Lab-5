@@ -12,6 +12,23 @@ def task():
     print("")
 
 import os.path
+
+def file(fname): #Создание исходного файла
+    if os.path.exists(fname):
+        print("Файл с таким именем уже существует, перезаписать?")
+        toggle = True
+        while toggle:
+            c = input("Напишите 1 если да, 0 если нет.")
+            if c == "1":
+                inputFile(fname)
+                toggle = False
+            elif c == "0":
+                toggle = False
+            else:
+                print("Некорректный ввод")
+    else:
+        inputFile(fname)
+
 def inputFile (fname): #Внесение строк в файл
     f = open(fname, "w")
     print("Введите фамилию пассажира и его багаж (3 вещи и их вес) через пробел")
@@ -69,24 +86,6 @@ def inputFile (fname): #Внесение строк в файл
     f.close()
     return lines
 
-def file(fname): #Создание исходного файла
-    if os.path.exists(fname):
-        print("Файл с таким именем уже существует, перезаписать?")
-        toggle = True
-        while toggle:
-            c = input("Напишите 1 если да, 0 если нет.")
-            if c == "1":
-                inputFile(fname)
-                toggle = False
-            elif c == "0":
-                toggle = False
-            else:
-                print("Некорректный ввод")
-    else:
-        inputFile(fname)
-
-
-
 def fileToFile1(fname,fname1, weight): #Создание файла и внесение нужной информации в файл 2
     f = open(fname,"r")
     info = {}
@@ -107,7 +106,7 @@ def fileToFile1(fname,fname1, weight): #Создание файла и внес�
                         total += iweight
                     info[surname] = {"info": s.rstrip("\n"), "total": total}
                 for surname, d in info.items():
-                    if d["total"] <= weight:
+                    if d["total"] > weight:
                         f1.write(d["info"]+ "\n")
                 f.close()
                 f1.close()
@@ -118,6 +117,18 @@ def fileToFile1(fname,fname1, weight): #Создание файла и внес�
                 print("Некорректный ввод")
     else:
         f1 = open(fname1, "w")
+        data = f.readlines()
+        for s in data:
+            parts = s.split()
+            surname = parts[0]
+            total = 0
+            for i in range(2, 7, 2):
+                iweight = int(parts[i])
+                total += iweight
+            info[surname] = {"info": s.rstrip("\n"), "total": total}
+        for surname, d in info.items():
+            if d["total"] > weight:
+                f1.write(d["info"] + "\n")
         f.close()
         f1.close()
 
@@ -153,6 +164,19 @@ def fileToFile2(fname,fname2): #Создание файла и внесение 
                 print("Некорректный ввод")
     else:
         f2 = open(fname2, "w")
+        data = f.readlines()
+        for s in data:
+            parts = s.split()
+            surname = parts[0]
+            total = 0
+            for i in range(2, 7, 2):
+                iweight = int(parts[i])
+                total += iweight
+            info[surname] = total
+        maxname = max(info, key=info.get)
+        minname = min(info, key=info.get)
+        f2.write(maxname + " " + str(info[maxname]) + "\n")
+        f2.write(minname + " " + str(info[minname]) + "\n")
         f.close()
         f2.close()
 
@@ -186,7 +210,6 @@ while (toggle == False):
             print("Исходного файла не существует")
             print("Для выаолнения действия сначала создайте исходный файл")
     elif choice == "2":
-        file(fname)
         if os.path.exists(fname):
             fname2 = input("Введите имя результирующего файла 2: ")
             fileToFile2(fname, fname2)
